@@ -57,6 +57,9 @@ pub struct State {
     pub follow: bool,
     /// Which bundled sample is loaded, if any — dropped when a file is opened.
     pub sample_index: Option<usize>,
+    /// The control drawer: everything non-visualisation lives behind it so the
+    /// waterfall and keyboard own the window.
+    pub show_controls: bool,
     pub last_frame: Option<f64>,
     pub theme: ThemeMode,
 }
@@ -66,6 +69,10 @@ impl State {
         let mut state = Self::sample();
         if let Some(path) = cli_midi_path() {
             state.load_path(path);
+        }
+        // Headless captures open the drawer with RUNE_CONTROLS=open.
+        if std::env::var("RUNE_CONTROLS").as_deref() == Ok("open") {
+            state.show_controls = true;
         }
         state
     }
@@ -87,6 +94,7 @@ impl State {
             speed: 1.0,
             follow: true,
             sample_index: Some(0),
+            show_controls: false,
             last_frame: None,
             theme: ThemeMode::from_env(),
         }
@@ -159,6 +167,10 @@ impl State {
         }
         self.last_frame = Some(time);
         changed
+    }
+
+    pub fn toggle_controls(&mut self) {
+        self.show_controls = !self.show_controls;
     }
 
     pub fn toggle_play(&mut self) {

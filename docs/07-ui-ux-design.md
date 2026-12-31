@@ -14,21 +14,25 @@ scrolling.
 
 ```text
 ┌────────────────────────────────────────┐
-│ header: title · Open MIDI…             │  chrome
-├────────────────────────────────────────┤
+│                             ┌────────┐ │
+│   piano-roll waterfall      │☰ controls floating trigger
+│   black-key lanes           └────────┘ │
+│   octave lines / second grid           │  edge to edge:
+│   notes / playhead                     │  owns the window
 │                                        │
-│   piano-roll waterfall                 │  5 draw layers
-│   octave bands / black-key lanes       │
-│   second grid / notes / playhead       │
-│                                        │
 ├────────────────────────────────────────┤
-│   live piano keyboard                  │  fixed A0–C8 span
-├────────────────────────────────────────┤
-│ transport: play restart scrub speed f  │  controls
-├────────────────────────────────────────┤
-│ footer: source · errors                │  chrome
+│   live piano keyboard — fixed A0–C8    │  full-width strip
 └────────────────────────────────────────┘
+
+control drawer — overlay on the right, dimmed press-to-close backdrop:
+  brand + source · playback (play/restart/scrub/speed/follow) · samples ·
+  file open + stats · appearance · hints
+  toggled by the trigger or `c`, closed with `esc` or the backdrop
 ```
+
+Everything that is not the visualisation lives in the drawer. The waterfall and
+keyboard are the whole window — transport, samples, file metadata and theme are
+one keypress away but never compete with the music for space.
 
 ## The waterfall layers
 

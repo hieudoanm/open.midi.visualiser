@@ -173,13 +173,11 @@ pub(super) fn piano_roll(s: &State, k: &Kit) -> El {
             theme::with_alpha(theme::accent(), 0.16),
         );
 
-    col().w_full().child(
+    col().w_full().grow(1.0).flex_basis(0.0).min_h(0.0).child(
         canvas(shape.view_box(vw, VH))
             .key("piano-roll")
             .w_full()
-            .aspect_ratio(vw / VH)
-            .fill(k.c.layer_01)
-            .border(1.0, k.c.border_muted)
-            .radius(10.0),
+            .h_full()
+            .fill(k.c.layer_01),
     )
 }

@@ -11,6 +11,8 @@ fn on_key(s: &mut State, event: &KeyEvent, _: &mut rune::Tx) -> bool {
         Key::Text(text) if text == " " => s.toggle_play(),
         Key::Text(text) if text == "0" => s.restart(),
         Key::Text(text) if text == "f" => s.follow = !s.follow,
+        Key::Text(text) if text == "c" => s.toggle_controls(),
+        Key::Escape if s.show_controls => s.show_controls = false,
         Key::Left => s.seek(s.position - 5.0),
         Key::Right => s.seek(s.position + 5.0),
         _ => return false,

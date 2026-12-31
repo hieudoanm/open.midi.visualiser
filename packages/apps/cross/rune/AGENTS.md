@@ -17,18 +17,21 @@ python3 e2e/capture.py --theme both            # headless snapshots (build first
 ## Structure
 
 - `src/main.rs` — `AppSpec` wiring: `poll` advances the playback clock, `on_key`
-  shortcuts (space play/pause, `0` restart, `←`/`→` seek ±5 s, `f` follow mode),
-  macOS open-with via `on_open_files`.
+  shortcuts (space play/pause, `0` restart, `←`/`→` seek ±5 s, `f` follow mode,
+  `c` control drawer, `esc` close drawer), macOS open-with via `on_open_files`.
 - `src/state.rs` — UI/playback state: document, position, speed, follow mode,
   theme; file loading from argv, drop, and dialog. Parsing itself lives in
   `midi-core`.
 - `src/theme.rs` — Linear-inspired palette through rune-kit. Never reintroduce
   egui/eframe or a webview.
-- `src/view/` — `mod.rs` shell + drop target, `chrome.rs` header/footer,
-  `geometry.rs` shared A0–C8 key geometry (the waterfall lanes and the keyboard
-  share x-positions so bars land on their keys), `piano_roll.rs` vertical
-  falling-note waterfall canvas, `keyboard.rs` full-range piano-keyboard canvas,
-  `controls.rs` sidebar (sliders, switches, sample picker, file stats).
+- `src/view/` — `mod.rs` full-bleed shell + drop target + overlay wiring,
+  `chrome.rs` brand mark, `geometry.rs` shared A0–C8 key geometry (the waterfall
+  lanes and the keyboard share x-positions so bars land on their keys),
+  `piano_roll.rs` vertical falling-note waterfall canvas, `keyboard.rs`
+  full-range piano-keyboard canvas, `controls.rs` the control drawer (transport,
+  samples, file open + stats, appearance) — everything non-visualisation lives
+  in the drawer overlay, toggled by the floating trigger or `c`, closed with
+  `esc` or the backdrop.
 - `e2e/capture.py` — headless `--snap` captures into `e2e/screenshots/`
   (gitignored).
 - `screenshots/` — committed README images; refresh by copying fresh captures

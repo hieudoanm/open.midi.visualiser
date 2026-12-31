@@ -153,6 +153,8 @@ fn m(events: &[(u8, f64, f64)]) -> Vec<Note> {
     events.iter().map(|&(k, s, d)| n(k, s, d)).collect()
 }
 
+// Each piece below is linear data entry: melody tables plus one write call.
+#[allow(clippy::too_many_lines)]
 fn main() {
     // Ode to Joy — Beethoven, Symphony No. 9 (1824), public domain.
     // Single melodic voice in C major; the canonical beginner tune.
