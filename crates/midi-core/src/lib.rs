@@ -3,7 +3,7 @@
 //! The crate deliberately has no UI, filesystem, clock, or audio dependencies. It parses SMF
 //! bytes into a second-based note model that can be rendered identically by any frontend.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::error::Error;
 use std::fmt::{Display, Formatter};
 
@@ -87,12 +87,10 @@ impl MidiDocument {
                     TrackEventKind::Meta(MetaMessage::Tempo(microseconds)) => {
                         tempos.push((tick, microseconds.as_int()));
                     }
-                    TrackEventKind::Meta(MetaMessage::TrackName(name)) => {
-                        if title.is_none() {
-                            let candidate = String::from_utf8_lossy(name).trim().to_string();
-                            if !candidate.is_empty() {
-                                title = Some(candidate);
-                            }
+                    TrackEventKind::Meta(MetaMessage::TrackName(name)) if title.is_none() => {
+                        let candidate = String::from_utf8_lossy(name).trim().to_string();
+                        if !candidate.is_empty() {
+                            title = Some(candidate);
                         }
                     }
                     _ => {}
@@ -191,12 +189,18 @@ fn metrical_seconds(tick: u64, ppqn: u64, tempos: &[(u64, u32)]) -> f64 {
     if ppqn == 0 {
         return 0.0;
     }
-    let mut changes = tempos.to_vec();
-    changes.sort_by_key(|change| change.0);
-    changes.dedup_by_key(|change| change.0);
+    // Later tempo events at the same tick replace earlier ones. The MIDI default of
+    // 500,000 µs/quarter applies only when tick zero carries no explicit tempo.
+    let mut by_tick = BTreeMap::new();
+    for &(change_tick, tempo) in tempos {
+        by_tick.insert(change_tick, tempo);
+    }
+    by_tick.entry(0).or_insert(500_000);
+    let changes = by_tick.into_iter().collect::<Vec<_>>();
+
     let mut seconds = 0.0;
     let mut last_tick = 0_u64;
-    let mut last_tempo = 500_000_u32;
+    let mut last_tempo = changes[0].1;
     for &(change_tick, tempo) in changes.iter().skip(1) {
         if change_tick >= tick {
             break;

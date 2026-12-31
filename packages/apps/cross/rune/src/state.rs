@@ -28,6 +28,11 @@ impl State {
         state
     }
 
+    /// Construct the bundled-sample state.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the embedded sample is malformed; the unit tests keep this impossible.
     pub fn sample() -> Self {
         let document = MidiDocument::parse(SAMPLE_MIDI, SAMPLE_NAME)
             .unwrap_or_else(|error| panic!("bundled sample must parse: {error}"));
@@ -157,6 +162,7 @@ impl ThemeMode {
         }
     }
 
+    #[must_use]
     pub fn cycle(self) -> Self {
         match self {
             Self::System => Self::Light,
@@ -171,5 +177,33 @@ impl ThemeMode {
             Self::Light => "Light",
             Self::Dark => "Dark",
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bundled_sample_is_the_full_twinkle_melody() {
+        let document = MidiDocument::parse(SAMPLE_MIDI, SAMPLE_NAME).unwrap();
+        assert_eq!(document.title, SAMPLE_NAME);
+        assert_eq!(document.notes.len(), 42);
+        assert!(document.duration > 19.0);
+        assert!(document.duration < 20.0);
+        assert_eq!(document.pitch_min, 60);
+        assert_eq!(document.pitch_max, 69);
+    }
+
+    #[test]
+    fn playback_clock_advances_and_stops_at_the_end() {
+        let mut state = State::sample();
+        assert!(!state.tick(10.0));
+        assert!(state.tick(10.1));
+        assert!(state.position > 0.0);
+        state.seek(state.document.duration + 1.0);
+        state.tick(10.2);
+        assert!(!state.playing);
+        assert_eq!(state.position, state.document.duration);
     }
 }

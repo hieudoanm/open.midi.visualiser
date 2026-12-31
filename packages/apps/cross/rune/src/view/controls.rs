@@ -6,7 +6,7 @@ use rune_kit::{Button, ButtonVariant, ControlSize, Kit, Slider, Switch};
 
 use crate::state::State;
 
-fn metric_row<'a>(k: &Kit, label: &'a str, value: String) -> El {
+fn metric_row(k: &Kit, label: &str, value: String) -> El {
     row()
         .w_full()
         .items_center()

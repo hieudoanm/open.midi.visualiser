@@ -32,6 +32,15 @@ Inside the app, use **Open MIDI…** or drop a MIDI file anywhere in the window.
 The visualiser is intentionally silent: it visualises note timing and does not
 synthesise audio.
 
+### Keyboard shortcuts
+
+| Key       | Action                                       |
+| --------- | -------------------------------------------- |
+| `space`   | play / pause                                 |
+| `0`       | restart                                      |
+| `←` / `→` | seek ∓/± 5 seconds                           |
+| `f`       | toggle follow-playhead / whole-song overview |
+
 ## Develop
 
 ```sh
