@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/midi-core", "packages/apps/cross/rune"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.88.0"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

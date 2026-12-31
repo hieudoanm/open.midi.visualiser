@@ -1,0 +1,155 @@
+name: CI / Desktop Rune
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/apps/cross/rune/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'scripts/**'
+      - 'assets/**'
+      - '.github/workflows/ci-cross-rune.yaml'
+  pull_request:
+    paths:
+      - 'packages/apps/cross/rune/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'scripts/**'
+      - 'assets/**'
+      - '.github/workflows/ci-cross-rune.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group:
+    ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-quality:
+    name: App - Quality
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'rust'
+
+      - name: Cache cargo
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+  app-build:
+    name: App - Build (macOS arm64)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'rust'
+
+      - name: Cache cargo
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Package OpenMidiVisualiser.app
+        run: ./scripts/package-app.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: open-midi-visualiser-macos-arm64
+          path: |
+            target/dist/open-midi-visualiser-macos-arm64.dmg
+            target/dist/open-midi-visualiser-macos-arm64.dmg.sha256
+            target/dist/open-midi-visualiser-macos-x86_64.dmg
+            target/dist/open-midi-visualiser-macos-x86_64.dmg.sha256
+
+  app-build-windows:
+    name: App - Build (Windows ${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            arch: x86_64
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            arch: arm64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'rust'
+
+      - name: Cache cargo
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Install Rust target ${{ matrix.target }}
+        run: ovm component add --target "${{ matrix.target }}"
+      - name: Build open-midi-visualiser.exe
+        run: |
+          cargo build --release -p open-midi-visualiser --target ${{ matrix.target }}
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $exe = "target/${{ matrix.target }}/release/open-midi-visualiser.exe"
+          $out = "target/${{ matrix.target }}/release/open-midi-visualiser-windows-${{ matrix.arch }}.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  open-midi-visualiser-windows-${{ matrix.arch }}.exe" | Out-File -Encoding ascii -NoNewline "$out.sha256"
+          Copy-Item $exe $out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: open-midi-visualiser-windows-${{ matrix.arch }}
+          path: |
+            target/${{ matrix.target }}/release/open-midi-visualiser-windows-${{ matrix.arch }}.exe
+            target/${{ matrix.target }}/release/open-midi-visualiser-windows-${{ matrix.arch }}.exe.sha256

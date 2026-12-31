@@ -1,0 +1,16 @@
+/target
+node_modules/
+.next/
+out/
+dist/
+*.log
+.DS_Store
+**/.DS_Store
+.env
+.husky/_
+next-env.d.ts
+*.tsbuildinfo
+.turbo/
+coverage/
+e2e/screenshots/
+*.png.tmp

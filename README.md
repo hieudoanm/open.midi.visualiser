@@ -1,0 +1,63 @@
+# Open MIDI Visualiser
+
+A native Rust + Rune desktop app that visualises Standard MIDI Files as a
+scrolling piano roll with a live piano keyboard.
+
+The project is adapted from the piano keyboard and _Twinkle Twinkle Little Star_
+sequence in `companion.duolingo.com`'s music game, and follows the Rust + Rune
+application architecture proven in `open.pad`: a pure core crate, a thin native
+UI, exact dependency pins, and headless visual verification.
+
+## Features
+
+- Opens `.mid`, `.midi`, and `.rmi` files from the command line, a native file
+  dialog, drag-and-drop, or macOS “open with”.
+- Parses format 0/1/2 Standard MIDI Files through `midly`.
+- Resolves tempo changes into second-based note timing.
+- Scrolling note waterfall with channel colors and velocity-weighted intensity.
+- Dynamic piano keyboard that highlights currently sounding notes.
+- Play/pause, restart, scrubbing, playback-speed control, follow/overview modes.
+- Bundled _Twinkle Twinkle Little Star_ sample derived from the Duolingo music
+  game.
+- Light/dark/system theme and deterministic headless screenshots.
+
+## Run
+
+```sh
+cargo run -p open-midi-visualiser
+cargo run -p open-midi-visualiser -- path/to/file.mid
+```
+
+Inside the app, use **Open MIDI…** or drop a MIDI file anywhere in the window.
+The visualiser is intentionally silent: it visualises note timing and does not
+synthesise audio.
+
+## Develop
+
+```sh
+cargo build --workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all -- --check
+```
+
+Headless captures after building:
+
+```sh
+python3 packages/apps/cross/rune/e2e/capture.py --theme both
+```
+
+Screenshots are written to `packages/apps/cross/rune/e2e/screenshots/` and are
+gitignored.
+
+## Architecture
+
+```text
+crates/midi-core              pure SMF parser + tempo/note model
+packages/apps/cross/rune      Rune/rune-kit desktop app
+assets/midi                   bundled sample files
+docs                          product and engineering notes
+```
+
+`midi-core` owns parsing, tempo maps, note names, and testable timing logic. The
+Rune crate owns only state, playback clock advancement, and rendering.
