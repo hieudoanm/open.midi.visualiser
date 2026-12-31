@@ -2,7 +2,7 @@
  * E2E screenshot capture — renders the static export (out/) in headless
  * Chromium and saves PNGs into ../screenshots/.
  *
- * The production build lives under the `/open.pad` basePath, so this script
+ * The production build lives under the `/open.midi.visualiser` basePath, so this script
  * serves `out/` with that prefix stripped — same URLs GitHub Pages uses.
  *
  * Usage: pnpm e2e:screenshots   (run `pnpm build` first if out/ is stale)
@@ -40,12 +40,14 @@ if (!chromium) {
 const ROOT = fileURLToPath(new URL('..', import.meta.url)); // packages/landing/
 const OUT_DIR = join(ROOT, 'out');
 const SHOTS_DIR = join(ROOT, 'screenshots');
-const BASE_PATH = '/open.pad';
+const BASE_PATH = '/open.midi.visualiser';
 
 // The landing is a single long page: capture the hero viewport plus the
 // feature/how-it-works/download sections by anchor, and one full-page shot.
 const SHOTS = [
   { path: '/', name: 'home' },
+  { path: '/#features', name: 'features', scroll: true },
+  { path: '/#how-it-works', name: 'how-it-works', scroll: true },
   { path: '/#download', name: 'download', scroll: true },
 ];
 
