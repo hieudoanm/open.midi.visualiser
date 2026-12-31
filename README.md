@@ -8,6 +8,12 @@ sequence in `companion.duolingo.com`'s music game, and follows the Rust + Rune
 application architecture proven in `open.pad`: a pure core crate, a thin native
 UI, exact dependency pins, and headless visual verification.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/visualiser-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/screenshots/visualiser-light.png">
+  <img alt="Open MIDI Visualiser playing the bundled Twinkle Twinkle Little Star sample" src="assets/screenshots/visualiser-light.png">
+</picture>
+
 ## Features
 
 - Opens `.mid`, `.midi`, and `.rmi` files from the command line, a native file
@@ -57,7 +63,8 @@ python3 packages/apps/cross/rune/e2e/capture.py --theme both
 ```
 
 Screenshots are written to `packages/apps/cross/rune/e2e/screenshots/` and are
-gitignored.
+gitignored. To refresh the README images, copy the captures over
+`assets/screenshots/visualiser-{light,dark}.png`.
 
 ## Architecture
 
