@@ -20,7 +20,14 @@ for ARCH in "${ARCHES[@]}"; do
   APP="$DIST/stage-$ARCH/OpenMidiVisualiser.app"
   DMG="$DIST/open-midi-visualiser-macos-$ARCH.dmg"
 
-  rustup target add "$TRIPLE"
+  # rustup on PATH may manage a different RUSTUP_HOME than the cargo/rustc
+  # shims dispatch into (notably ovm's ~/.ovm/rustup-home); ovm component add
+  # always targets the home the shims use. Fall back to rustup for unmanaged installs.
+  if command -v ovm >/dev/null 2>&1; then
+    ovm component add --target "$TRIPLE"
+  else
+    rustup target add "$TRIPLE"
+  fi
   cargo build --release -p open-midi-visualiser --target "$TRIPLE"
 
   rm -rf "$APP" "$DMG" "$DMG.sha256" "$DIST/dmg-staging-$ARCH"
