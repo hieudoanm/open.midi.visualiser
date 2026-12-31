@@ -1,84 +1,62 @@
-//! The live piano keyboard, adapted from the Duolingo music game's white/black key model.
+//! The live piano keyboard: the full 88-key range, A0 through C8.
+//!
+//! Keys light in their channel colour while notes are active at the playhead
+//! position. The range never adapts to the document — the keyboard is the
+//! fixed instrument every visualisation is read against, and it shares
+//! x-geometry with the waterfall above so bars land on their keys.
 
 use midi_core::is_black_key;
-use rune::{Color, El, Shape, canvas, col, text};
+use rune::{El, Shape, canvas, col, row, text};
 use rune_kit::Kit;
 
 use crate::state::State;
 use crate::theme;
 
-const WHITE_W: f32 = 10.0;
-const KEY_H: f32 = 34.0;
+use super::geometry;
 
-fn keyboard_range(s: &State) -> (u8, u8) {
-    let lo = (s.document.pitch_min / 12) * 12;
-    let hi = ((s.document.pitch_max / 12) + 1) * 12 - 1;
-    (lo.max(21), hi.min(108))
+const WHITE_H: f32 = 26.0;
+const BLACK_H: f32 = WHITE_H * 0.62;
+
+fn white_key(shape: Shape, k: &Kit, key: u8, lit: Option<rune::Color>) -> Shape {
+    let x = geometry::white_index(key) as f32 * geometry::WHITE_W;
+    let fill = lit.unwrap_or(k.c.layer_03);
+    shape.rounded_rect(
+        [x + 0.18, 0.25, geometry::WHITE_W - 0.36, WHITE_H - 0.5],
+        0.65,
+        fill,
+    )
 }
 
-fn white_index(key: u8, lo: u8) -> usize {
-    (lo..key)
-        .filter(|candidate| !is_black_key(*candidate))
-        .count()
-}
-
-fn active_color(s: &State, key: u8) -> Option<Color> {
-    s.document
-        .active_notes_at(s.position)
-        .into_iter()
-        .find(|note| note.key == key)
-        .map(|note| theme::channel(note.channel))
+fn black_key(shape: Shape, k: &Kit, key: u8, lit: Option<rune::Color>) -> Shape {
+    let boundary = geometry::white_index(key) as f32 * geometry::WHITE_W;
+    let x = boundary - geometry::BLACK_W * 0.5;
+    let base = lit.unwrap_or_else(|| theme::with_alpha(k.c.text_base, 0.92));
+    shape.rounded_rect([x, 0.0, geometry::BLACK_W, BLACK_H], 0.34, base)
 }
 
 pub(super) fn keyboard(s: &State, k: &Kit) -> El {
-    let (lo, hi) = keyboard_range(s);
-    let white_count = (lo..=hi).filter(|key| !is_black_key(*key)).count().max(1);
-    let vw = white_count as f32 * WHITE_W;
-    let white_fill = Color {
-        r: 0.94,
-        g: 0.94,
-        b: 0.96,
-        a: 1.0,
-    };
-    let white_rest = Color {
-        r: 0.84,
-        g: 0.85,
-        b: 0.89,
-        a: 1.0,
-    };
-    let black_fill = Color {
-        r: 0.035,
-        g: 0.04,
-        b: 0.06,
-        a: 1.0,
-    };
+    let vw = geometry::keyboard_width();
 
-    let mut whites = Shape::new().rect([0.0, 0.0, vw, KEY_H], white_rest);
-    for key in lo..=hi {
-        if is_black_key(key) {
-            continue;
+    let mut lit: std::collections::HashMap<u8, rune::Color> = std::collections::HashMap::new();
+    for note in &s.document.notes {
+        if note.is_active_at(s.position) {
+            lit.insert(note.key, theme::channel(note.channel));
         }
-        let x = white_index(key, lo) as f32 * WHITE_W;
-        let fill = active_color(s, key).unwrap_or(white_fill);
-        whites = whites.rounded_rect([x + 0.18, 0.25, WHITE_W - 0.36, KEY_H - 0.5], 0.65, fill);
     }
 
-    let black_w = WHITE_W * 0.62;
-    let mut keys = whites;
-    for key in lo..=hi {
+    let mut shape = Shape::new().rounded_rect(
+        [0.0, 0.0, vw, WHITE_H],
+        1.6,
+        theme::with_alpha(k.c.text_base, 0.03),
+    );
+    for key in geometry::KEY_LO..=geometry::KEY_HI {
         if !is_black_key(key) {
-            continue;
+            shape = white_key(shape, k, key, lit.get(&key).copied());
         }
-        let boundary = white_index(key, lo) as f32 * WHITE_W;
-        let x = boundary - black_w * 0.5;
-        let fill = active_color(s, key).unwrap_or(black_fill);
-        keys = keys.rounded_rect([x, 0.25, black_w, KEY_H * 0.62], 0.5, fill);
-        if active_color(s, key).is_none() {
-            keys = keys.rounded_rect(
-                [x + 0.45, 0.45, black_w - 0.9, 1.2],
-                0.4,
-                theme::with_alpha(Color::WHITE, 0.08),
-            );
+    }
+    for key in geometry::KEY_LO..=geometry::KEY_HI {
+        if is_black_key(key) {
+            shape = black_key(shape, k, key, lit.get(&key).copied());
         }
     }
 
@@ -86,21 +64,19 @@ pub(super) fn keyboard(s: &State, k: &Kit) -> El {
         .w_full()
         .gap(4.0)
         .child(
-            canvas(keys.view_box(vw, KEY_H))
-                .key("keyboard")
-                .w_full()
-                .aspect_ratio(vw / KEY_H)
-                .fill(k.c.layer_01)
-                .border(1.0, k.c.border_muted)
-                .radius(9.0),
+            row().w_full().child(
+                canvas(shape.view_box(vw, WHITE_H))
+                    .key("keyboard")
+                    .w_full()
+                    .aspect_ratio(vw / WHITE_H)
+                    .fill(k.c.layer_01)
+                    .border(1.0, k.c.border_muted)
+                    .radius(8.0),
+            ),
         )
         .child(
-            text(format!(
-                "{} – {} · active keys are channel-colored",
-                midi_core::note_name(lo),
-                midi_core::note_name(hi)
-            ))
-            .font(k.ty.caption())
-            .color(k.c.text_faint),
+            text("A0 – C8 · 88 keys")
+                .font(k.ty.caption())
+                .color(k.c.text_faint),
         )
 }

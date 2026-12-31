@@ -29,24 +29,29 @@ performance you are watching costs nothing.
 
 ## The waterfall
 
-Five draw layers in overprinting order: octave bands, black-key lanes,
-second-grid lines, note bars, playhead. Notes are colored per channel with
-velocity weighting intensity. Two display modes:
+Vertical, falling-note orientation: pitch runs left-to-right (aligned lane for
+lane with the keyboard below) and time runs downward — notes fall toward the
+playhead the way every piano player knows. Five draw layers in overprinting
+order: black-key lane stripes, octave hairlines, second-grid lines, note bars,
+playhead. Notes are colored per channel with velocity weighting intensity. Two
+display modes:
 
-- **follow** — the viewport scrolls to hold the playhead at a fixed fraction of
-  the width;
-- **overview** — the entire file scales into view and the playhead sweeps across
-  it.
+- **follow** — the playhead holds at 82% of the waterfall height while the world
+  scrolls downward past it;
+- **overview** — the entire file compresses into view and the playhead sweeps
+  down it.
 
 The mode is a rendering concern only; the document model does not know it
 exists.
 
 ## The keyboard
 
-Spans the document's actual `pitch_min..=pitch_max` — a flute solo shows two
-octaves rather than 88 keys. White keys are equal-width with black keys overlaid
-at chromatic positions; sounding keys fill with their channel color in real
-time. Noteless files fall back to the full A0–C8 range.
+The keyboard is always the full 88-key instrument — A0 through C8 — whatever the
+file's sounding span. The fixed range keeps the waterfall lanes stable across
+files and matches the physical instrument; lane geometry is shared with the
+waterfall so a falling bar lands exactly on its key. White keys are equal-width
+with black keys overlaid at chromatic positions; sounding keys fill with their
+channel color in real time.
 
 ## Transport
 

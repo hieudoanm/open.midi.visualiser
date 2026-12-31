@@ -25,8 +25,10 @@ python3 e2e/capture.py --theme both            # headless snapshots (build first
 - `src/theme.rs` — Linear-inspired palette through rune-kit. Never reintroduce
   egui/eframe or a webview.
 - `src/view/` — `mod.rs` shell + drop target, `chrome.rs` header/footer,
-  `piano_roll.rs` note-waterfall canvas, `keyboard.rs` piano-keyboard canvas,
-  `controls.rs` sidebar (sliders, switches, file stats).
+  `geometry.rs` shared A0–C8 key geometry (the waterfall lanes and the keyboard
+  share x-positions so bars land on their keys), `piano_roll.rs` vertical
+  falling-note waterfall canvas, `keyboard.rs` full-range piano-keyboard canvas,
+  `controls.rs` sidebar (sliders, switches, sample picker, file stats).
 - `e2e/capture.py` — headless `--snap` captures into `e2e/screenshots/`
   (gitignored).
 - `screenshots/` — committed README images; refresh by copying fresh captures

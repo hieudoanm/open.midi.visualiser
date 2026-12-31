@@ -22,7 +22,7 @@ scrolling.
 │   second grid / notes / playhead       │
 │                                        │
 ├────────────────────────────────────────┤
-│   live piano keyboard                  │  dynamic pitch span
+│   live piano keyboard                  │  fixed A0–C8 span
 ├────────────────────────────────────────┤
 │ transport: play restart scrub speed f  │  controls
 ├────────────────────────────────────────┤
@@ -34,28 +34,35 @@ scrolling.
 
 Draw order is a correctness property because later layers overprint:
 
-1. **octave bands** — subtle horizontal stripes per C-to-C octave: pitch
-   orientation without a labelled axis;
-2. **black-key lanes** — slightly darker rows behind black-key pitches, visually
-   continuous with the keyboard below;
-3. **second grid** — vertical lines at whole seconds: time orientation;
-4. **notes** — bars by pitch (y) and start/end (x), channel-colored,
+1. **black-key lanes** — slightly darker vertical stripes behind black-key
+   pitches, visually continuous with the keyboard below;
+2. **octave lines** — vertical hairlines at every C, marking the octave grid
+   without a labelled axis;
+3. **second grid** — horizontal lines at whole seconds: time orientation;
+4. **notes** — bars by pitch (x) and start/end (y), channel-colored,
    velocity-weighted intensity;
 5. **playhead** — the now-line, always crispest layer.
 
 ## Follow vs overview
 
-Follow mode holds the playhead at a fixed horizontal fraction and scrolls the
-world past it — the performing view. Overview scales the whole file into the
-viewport and sweeps the playhead — the analysis view. Neither alters the model;
-both are pure projections of the same seconds.
+The waterfall is vertical, the orientation every falling-note visualiser uses:
+pitch runs left-to-right exactly as the keyboard below, and notes fall downward
+toward the playhead. A bar's bottom edge is its onset, its top edge its release
+— a sounding note straddles the line, its already-played body trailing below.
+Follow mode holds the playhead at 82% of the height and scrolls the world
+downward past it — the performing view. Overview compresses the whole file into
+the viewport and sweeps the playhead down it — the analysis view. Neither alters
+the model; both are pure projections of the same seconds.
 
 ## The keyboard
 
-Spans the document's sounding range, not a fixed 88 keys — the keyboard _answers
-the file_. White keys equal-width; black keys overlaid at chromatic positions.
-Sounding keys fill with their channel color, making chord voicings visible as
-color constellations rather than requiring note reading.
+Always the full 88-key instrument, A0 through C8, regardless of the loaded
+file's span — the keyboard is the fixed instrument every file is read against,
+and it shares x-geometry with the waterfall above so a falling bar lands exactly
+on the key that will light for it. White keys equal-width; black keys overlaid
+at chromatic positions. Sounding keys fill with their channel color, making
+chord voicings visible as color constellations rather than requiring note
+reading.
 
 ## Themes
 

@@ -7,6 +7,7 @@ use crate::state::State;
 
 mod chrome;
 mod controls;
+mod geometry;
 mod keyboard;
 mod piano_roll;
 
