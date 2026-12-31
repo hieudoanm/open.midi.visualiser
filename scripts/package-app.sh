@@ -26,7 +26,7 @@ for ARCH in "${ARCHES[@]}"; do
   rm -rf "$APP" "$DMG" "$DMG.sha256" "$DIST/dmg-staging-$ARCH"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
   cp "$ROOT/target/$TRIPLE/release/open-midi-visualiser" "$APP/Contents/MacOS/OpenMidiVisualiser"
-  cp "$ROOT/assets/OpenMidiVisualiser.icns" "$APP/Contents/Resources/OpenMidiVisualiser.icns"
+  cp "$ROOT/packages/apps/cross/rune/OpenMidiVisualiser.icns" "$APP/Contents/Resources/OpenMidiVisualiser.icns"
   chmod +x "$APP/Contents/MacOS/OpenMidiVisualiser"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'

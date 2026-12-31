@@ -9,9 +9,9 @@ application architecture proven in `open.pad`: a pure core crate, a thin native
 UI, exact dependency pins, and headless visual verification.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/visualiser-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/screenshots/visualiser-light.png">
-  <img alt="Open MIDI Visualiser playing the bundled Twinkle Twinkle Little Star sample" src="assets/screenshots/visualiser-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="packages/apps/cross/rune/screenshots/visualiser-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="packages/apps/cross/rune/screenshots/visualiser-light.png">
+  <img alt="Open MIDI Visualiser playing the bundled Twinkle Twinkle Little Star sample" src="packages/apps/cross/rune/screenshots/visualiser-light.png">
 </picture>
 
 ## Features
@@ -64,7 +64,7 @@ python3 packages/apps/cross/rune/e2e/capture.py --theme both
 
 Screenshots are written to `packages/apps/cross/rune/e2e/screenshots/` and are
 gitignored. To refresh the README images, copy the captures over
-`assets/screenshots/visualiser-{light,dark}.png`.
+`packages/apps/cross/rune/screenshots/visualiser-{light,dark}.png`.
 
 ## Architecture
 
