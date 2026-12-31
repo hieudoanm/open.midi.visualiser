@@ -1,0 +1,9 @@
+/* TEAM */
+Project: open.midi.visualiser
+Site: https://hieudoanm.github.io/open.midi.visualiser/
+Source: https://github.com/hieudoanm/open.midi.visualiser
+
+/* SITE */
+Last update: 2026/12/31
+Language: English
+Doctype: HTML5

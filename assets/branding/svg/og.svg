@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0A0A0A" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="#FAFAFA"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">OPEN.MIDI.VISUALISER</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#737373">HIEUDOANM.GITHUB.IO</text>
+  </g>
+  <path d="M76 100H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
+
+  <!-- Logo -->
+  <g transform="translate(75 130) scale(0.95)">
+    <rect width="420" height="420" fill="#FFFFFF" rx="72" stroke="#0A0A0A" stroke-opacity=".1"/>
+    <g transform="translate(98.00 98.00) scale(0.875)" fill="#0A0A0A">
+      <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM80,48h24v88H80Zm32,104a8,8,0,0,0,8-8V48h16v96a8,8,0,0,0,8,8h8v56H104V152Zm40-16V48h24v88ZM48,48H64v96a8,8,0,0,0,8,8H88v56H48ZM208,208H168V152h16a8,8,0,0,0,8-8V48h16V208Z"/>
+    </g>
+  </g>
+
+  <!-- Main -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
+    <text x="530" y="215" font-size="16" letter-spacing="3" fill="#737373">MIDI VISUALISATION</text>
+    <text x="524" y="305" font-size="64" font-weight="700" letter-spacing="-3">open.midi.visualiser</text>
+    <text x="530" y="375" font-size="23" fill="#555555">Standard MIDI Files as a scrolling piano</text>
+    <text x="530" y="411" font-size="23" fill="#555555">roll with a live piano keyboard.</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M76 570H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#737373" letter-spacing="1.5">
+    <text x="76" y="598">rust · rune · macos</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/OPEN.MIDI.VISUALISER/</text>
+  </g>
+</svg>

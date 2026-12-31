@@ -1,0 +1,7 @@
+# Open MIDI Visualiser
+
+> A native Rust desktop app that visualises Standard MIDI Files as a scrolling piano roll with a live piano keyboard. Free, open source, no accounts, no telemetry.
+
+- Site: https://hieudoanm.github.io/open.midi.visualiser/
+- Source: https://github.com/hieudoanm/open.midi.visualiser
+- License: MIT
