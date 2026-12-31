@@ -52,7 +52,7 @@ pub(super) fn header(s: &State, k: &Kit) -> El {
             Button::new("Sample")
                 .variant(ButtonVariant::Ghost)
                 .control_size(ControlSize::Small)
-                .on_press(|s: &mut State| s.load_sample())
+                .on_press(|s: &mut State| s.load_sample(0))
                 .build(k)
                 .key("sample"),
         )

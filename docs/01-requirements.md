@@ -2,19 +2,19 @@
 
 ## Functional requirements
 
-| id    | requirement                                                                                                                                                              |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| FR-1  | Parse Standard MIDI Files of formats 0, 1 and 2 from `.mid`, `.midi` and `.rmi` inputs.                                                                                  |
-| FR-2  | Reconstruct note events by matching note-on/note-off pairs per `(track, channel, key)`, including running-status velocity-zero note-offs.                                |
-| FR-3  | Resolve note positions from ticks into seconds through the file's tempo map, including mid-file tempo changes; support both metrical (PPQN) and SMPTE timecode division. |
-| FR-4  | Render a scrolling piano-roll waterfall with notes positioned by pitch and time, colored per channel and weighted by velocity.                                           |
-| FR-5  | Render a piano keyboard spanning the document's sounding pitch range, highlighting currently sounding keys in real time.                                                 |
-| FR-6  | Provide transport controls: play, pause, restart, scrubbing, playback speed, and follow/overview display modes.                                                          |
-| FR-7  | Load files through four equivalent paths: positional CLI argument, native open dialog, drag-and-drop, and macOS open-with.                                               |
-| FR-8  | Start with the bundled _Twinkle Twinkle Little Star_ sample so the app never opens empty and works fully offline on first launch.                                        |
-| FR-9  | Surface load failures in the status footer without destroying the currently displayed document.                                                                          |
-| FR-10 | Support light, dark and system-follow themes.                                                                                                                            |
-| FR-11 | Render deterministic headless screenshots for visual verification.                                                                                                       |
+| id    | requirement                                                                                                                                                                         |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-1  | Parse Standard MIDI Files of formats 0, 1 and 2 from `.mid`, `.midi` and `.rmi` inputs.                                                                                             |
+| FR-2  | Reconstruct note events by matching note-on/note-off pairs per `(track, channel, key)`, including running-status velocity-zero note-offs.                                           |
+| FR-3  | Resolve note positions from ticks into seconds through the file's tempo map, including mid-file tempo changes; support both metrical (PPQN) and SMPTE timecode division.            |
+| FR-4  | Render a scrolling piano-roll waterfall with notes positioned by pitch and time, colored per channel and weighted by velocity.                                                      |
+| FR-5  | Render a piano keyboard spanning the document's sounding pitch range, highlighting currently sounding keys in real time.                                                            |
+| FR-6  | Provide transport controls: play, pause, restart, scrubbing, playback speed, and follow/overview display modes.                                                                     |
+| FR-7  | Load files through four equivalent paths: positional CLI argument, native open dialog, drag-and-drop, and macOS open-with.                                                          |
+| FR-8  | Ship a bundled sample library (Twinkle plus six public-domain melodies) so the app never opens empty, works fully offline, and offers varied multi-channel material out of the box. |
+| FR-9  | Surface load failures in the status footer without destroying the currently displayed document.                                                                                     |
+| FR-10 | Support light, dark and system-follow themes.                                                                                                                                       |
+| FR-11 | Render deterministic headless screenshots for visual verification.                                                                                                                  |
 
 ## Non-functional requirements
 

@@ -14,7 +14,8 @@ accessibility, education, score inspection, and future embedding.
 Two ideas are adapted from `companion.duolingo.com`'s music ear-training game:
 
 - the white/black piano-key model, including chromatic-key geometry;
-- the bundled _Twinkle Twinkle Little Star_ melody.
+- the bundled sample library — _Twinkle Twinkle Little Star_ plus six further
+  public-domain melodies.
 
 The native application structure is adapted from `open.pad`:
 

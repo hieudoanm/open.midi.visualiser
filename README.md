@@ -20,11 +20,15 @@ UI, exact dependency pins, and headless visual verification.
   dialog, drag-and-drop, or macOS “open with”.
 - Parses format 0/1/2 Standard MIDI Files through `midly`.
 - Resolves tempo changes into second-based note timing.
-- Scrolling note waterfall with channel colors and velocity-weighted intensity.
-- Dynamic piano keyboard that highlights currently sounding notes.
+- Vertical falling-note waterfall (Synthesia-style) with channel colors and
+  velocity-weighted intensity.
+- Full 88-key piano keyboard (A0–C8) that highlights currently sounding notes,
+  lane-aligned with the waterfall above.
 - Play/pause, restart, scrubbing, playback-speed control, follow/overview modes.
-- Bundled _Twinkle Twinkle Little Star_ sample derived from the Duolingo music
-  game.
+- Bundled sample library: _Twinkle Twinkle Little Star_ (derived from the
+  Duolingo music game) plus six public-domain melodies generated with
+  `midi-core`'s `gen-samples` — Ode to Joy, Happy Birthday, Mary Had a Little
+  Lamb, Für Elise, Minuet in G major, and a three-channel C Major Étude.
 - Light/dark/system theme and deterministic headless screenshots.
 
 ## Run

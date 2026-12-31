@@ -30,6 +30,42 @@ fn slider_label(k: &Kit, title: &'static str, value: String) -> El {
         .child(text(value).font(k.ty.caption()).color(k.c.text_muted))
 }
 
+fn sample_list(s: &State, k: &Kit) -> El {
+    let mut list = col().w_full().gap(2.0);
+    for (index, sample) in crate::state::SAMPLES.iter().enumerate() {
+        let active = s.sample_index == Some(index);
+        let fill = if active {
+            crate::theme::with_alpha(crate::theme::accent(), 0.16)
+        } else {
+            rune::Color::TRANSPARENT
+        };
+        list = list.child(
+            col()
+                .w_full()
+                .px(8.0)
+                .py(5.0)
+                .radius(6.0)
+                .fill(fill)
+                .child(
+                    text(sample.title)
+                        .font(if active {
+                            k.ty.small_medium
+                        } else {
+                            k.ty.small
+                        })
+                        .color(if active {
+                            k.c.text_base
+                        } else {
+                            k.c.text_muted
+                        })
+                        .truncate(),
+                )
+                .on_press(move |s: &mut State| s.load_sample(index)),
+        );
+    }
+    list
+}
+
 pub(super) fn sidebar(s: &State, k: &Kit) -> El {
     let play_label = if s.playing { "Pause" } else { "Play" };
     let duration = s.document.duration.max(1.0) as f32;
@@ -109,6 +145,9 @@ pub(super) fn sidebar(s: &State, k: &Kit) -> El {
                         .key("follow"),
                 ),
         )
+        .child(el().h(4.0))
+        .child(text("Samples").font(k.ty.body_medium).color(k.c.text_base))
+        .child(sample_list(s, k))
         .child(el().h(4.0))
         .child(text("File").font(k.ty.body_medium).color(k.c.text_base))
         .child(metric_row(k, "notes", s.document.notes.len().to_string()))
