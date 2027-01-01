@@ -1,5 +1,5 @@
 {
-  "name": "open-midi-visualiser",
+  "name": "@open.midi.visualiser/workspace",
   "private": true,
   "packageManager": "pnpm@12.31.0",
   "scripts": {

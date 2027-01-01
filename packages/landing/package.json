@@ -1,5 +1,5 @@
 {
-  "name": "open-midi-visualiser-landing",
+  "name": "@open.midi.visualiser/landing",
   "version": "0.0.1",
   "private": true,
   "scripts": {
